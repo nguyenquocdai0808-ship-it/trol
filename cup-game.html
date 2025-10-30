@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="cup-game.css"> 
+    <title>🎯 Trò Chơi Xáo Trộn Cốc</title>
+</head>
+<body>
+    <div class="game-container">
+        <div id="gameArea" class="game-area">
+            <div class="cup-container">
+                <div class="cup" id="cup0" data-position="0">
+                    <div class="cup-body"></div>
+                    <div class="ball" id="ball0"></div>
+                </div>
+                <div class="cup" id="cup1" data-position="1">
+                    <div class="cup-body"></div>
+                    <div class="ball" id="ball1"></div>
+                </div>
+                <div class="cup" id="cup2" data-position="2">
+                    <div class="cup-body"></div>
+                    <div class="ball" id="ball2"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-start">Bắt Đầu</button>
+            <button id="resetBtn" class="btn btn-reset">Chơi Lại</button>
+        </div>
+    </div>
+
+    <!-- Jumpscare Overlay -->
+    <div id="jumpscareOverlay" class="jumpscare-overlay">
+        <img id="jumpscareImage" src="mêmm.jpg" alt="JUMPSCARE">
+    </div>
+
+    <script src="cup-game.js"></script>
+</body>
+</html>

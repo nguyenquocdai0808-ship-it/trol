@@ -1,0 +1,343 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+
+
+
+
+.game-area {
+    margin-bottom: 40px;
+    padding: 60px 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cup-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 80px;
+    position: relative;
+}
+
+.cup {
+    position: relative;
+    cursor: pointer;
+    will-change: transform;
+}
+
+.cup:not(.disabled):not(.shuffling):hover {
+    transform: translateY(-10px) !important;
+}
+
+.cup.disabled {
+    pointer-events: none;
+}
+
+.cup.shuffling {
+    pointer-events: none;
+}
+
+.cup-body {
+    width: 100px;
+    height: 120px;
+    background: linear-gradient(to bottom, #ff6b6b 0%, #ee5a6f 100%);
+    border-radius: 10px 10px 5px 5px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border: 3px solid #c92a2a;
+}
+
+.cup-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 30px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+.cup-body::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: -5px;
+    right: -5px;
+    height: 15px;
+    background: linear-gradient(to bottom, #c92a2a 0%, #a61e1e 100%);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.ball {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #ff4444, #cc0000);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ball::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.ball.visible {
+    opacity: 1;
+}
+
+.cup.lifted .cup-body {
+    transform: translateY(-60px);
+    transition: transform 0.5s ease;
+}
+
+.cup.correct .cup-body {
+    animation: bounce 0.6s ease;
+    background: linear-gradient(to bottom, #51cf66 0%, #37b24d 100%);
+    border-color: #2b8a3e;
+}
+
+.cup.wrong .cup-body {
+    animation: shake 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-30px); }
+    50% { transform: translateY(-15px); }
+    75% { transform: translateY(-25px); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+    color: white;
+}
+
+.btn-start:hover {
+    background: linear-gradient(135deg, #37b24d 0%, #2b8a3e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(81, 207, 102, 0.4);
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+}
+
+.btn-reset:hover {
+    background: linear-gradient(135deg, #ee5a6f 0%, #c92a2a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 107, 107, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+
+
+/* Jumpscare Overlay */
+.jumpscare-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.jumpscare-overlay.active {
+    display: flex;
+}
+
+.jumpscare-overlay img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    animation: jumpscare-appear 0.2s ease-out forwards;
+}
+
+.jumpscare-overlay.active img {
+    animation: jumpscare-flash 1s ease-in-out forwards;
+}
+
+@keyframes jumpscare-appear {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes jumpscare-flash {
+    0% { opacity: 0; transform: scale(0.5); }
+    15% { opacity: 1; transform: scale(1.05); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.9); }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+
+    .game-container {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .game-area {
+        padding: 30px 5px;
+        min-height: 200px;
+        margin-bottom: 15px;
+    }
+
+    .cup-container {
+        gap: 25px;
+        max-width: 100%;
+    }
+
+    .cup-body {
+        width: 60px;
+        height: 75px;
+    }
+
+    .cup-body::before {
+        left: 7px;
+        width: 20px;
+    }
+
+    .ball {
+        width: 25px;
+        height: 25px;
+        bottom: -35px;
+    }
+
+    .ball::before {
+        top: 5px;
+        left: 7px;
+        width: 8px;
+        height: 8px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+        min-width: 100px;
+    }
+
+    .cup.lifted .cup-body {
+        transform: translateY(-50px);
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 10px;
+    }
+
+    .game-area {
+        padding: 20px 5px;
+        min-height: 180px;
+    }
+
+    .cup-container {
+        gap: 15px;
+    }
+
+    .cup-body {
+        width: 50px;
+        height: 65px;
+        border: 2px solid #c92a2a;
+    }
+
+    .ball {
+        width: 20px;
+        height: 20px;
+        bottom: -30px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.85em;
+    }
+}
